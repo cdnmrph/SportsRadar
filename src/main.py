@@ -1,17 +1,16 @@
 import requests
 import json
 from datetime import datetime
-
-x_rapidapi_key = "990c8794-f0fe-4a59-9ee4-7ee1bbb1d142"
+from config import *
 
 todays_date = datetime.now().strftime("%Y-%m-%d")
 timezone = "America/Chicago"
 
 baseball = {
-    "url" : "https://baseball.highlightly.net/matches",
+    "url" : BASEBALL_URL,
     "headers" : {
-        "x-rapidapi-key" : x_rapidapi_key,
-        "x-rapidapi-host": "mlb-college-baseball-api.p.rapidapi.com"
+        "x-rapidapi-key" : X_RAPIDAPI_KEY,
+        "x-rapidapi-host": MLB_API_HOST
     },
     "query_params" : {
         "league" : "MLB",
@@ -22,10 +21,10 @@ baseball = {
 }
 
 soccer = {
-    "url" : "https://soccer.highlightly.net/matches",
+    "url" : SOCCER_URL,
     "headers" : {
-        "x-rapidapi-key" : x_rapidapi_key,
-        "x-rapidapi-host": "football-highlights-api.p.rapidapi.com"
+        "x-rapidapi-key" : X_RAPIDAPI_KEY,
+        "x-rapidapi-host": SOCCER_API_HOST
     },
     "query_params" : {
         "date" : todays_date,
@@ -35,10 +34,10 @@ soccer = {
 }
 
 football = {
-    "url" : "https://american-football.highlightly.net",
+    "url" : FOOTBALL_URL,
     "headers" : {
-        "x-rapidapi-key" : x_rapidapi_key,
-        "x-rapidapi-host": "nfl-ncaa-highlights-api.p.rapidapi.com"
+        "x-rapidapi-key" : X_RAPIDAPI_KEY,
+        "x-rapidapi-host": FOOTBALL_API_HOST
     },
     "query_params" : {
             "date" : todays_date,
@@ -47,13 +46,7 @@ football = {
         }
 }
 
-
-# Choose which sport to query (baseball or soccer)
 sport_configs = {"baseball": baseball, "soccer": soccer, "football" : football}
-#print(sport_configs.items())
-sport_url = sport_configs["soccer"].get("url")
-print(sport_url)
-print(sport_configs.get("soccer"))
 favorite_sports = []
 print("Enter sports & type exit when done")
 
